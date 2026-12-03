@@ -2,9 +2,9 @@
 
 **A MIMIC-IV digital phenotyping cohort study**
 
-One of my Group project.
+Group project
 
-![Python](https://img.shields.io/badge/python-3.13-blue) ![Data](https://img.shields.io/badge/data-MIMIC--IV%20v3.1%20%2B%20MIMIC--IV--Note%20v2.2-lightgrey) ![Status](https://img.shields.io/badge/status-course%20project-orange)
+![Python](https://img.shields.io/badge/python-3.13-blue) ![Data](https://img.shields.io/badge/data-MIMIC--IV%20v3.1%20%2B%20MIMIC--IV--Note%20v2.2-lightgrey)
 
 > **Not a clinical tool.** This is a group project built on a public research database. Nothing here should be used for patient care.
 
