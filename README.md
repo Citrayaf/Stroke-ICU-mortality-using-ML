@@ -79,45 +79,28 @@ This was a four-person project. The notebook was written in separate blocks by d
 
 | # | Section | Notebook (folder) | What it does | Credit |
 |---|---|---|---|---|
-| 0 | Setup and BigQuery login | [`01_setup_and_bigquery`](notebooks/01_data_acquisition/01_setup_and_bigquery.ipynb) | Imports, settings, Google login, query helper. | Shared group setup; integration edits by **Jonathan Salazar** |
-| 1 | Step 2: Cohort / digital phenotype | [`02_cohort_digital_phenotype_step2`](notebooks/01_data_acquisition/02_cohort_digital_phenotype_step2.ipynb) | Builds the stroke cohort with the rule *impaired consciousness AND ≥ 12 neuro checks AND non-negated stroke wording in a head-imaging report*. Checks the rule against ICD codes (used only as a yardstick). | Created and edited by **Jonathan Salazar**; handed over to **Citra Yasin Akbar Fadhlika (Afa)** |
-| 2 | Steps 3–4: Label and extraction | [`03_label_and_extraction_steps3-4`](notebooks/01_data_acquisition/03_label_and_extraction_steps3-4.ipynb) | Outcome label; SQL extraction of profile, blood pressure, labs, treatments and GCS / SOFA / SAPS-II from MIMIC-IV, keeping only data stored by the prediction point. | **Citra Yasin Akbar Fadhlika (Afa)** |
-| 3 | Steps 5–7: Features, cleaning, final dataset | [`01_features_cleaning_final_dataset_steps5-7`](notebooks/02_preprocessing/01_features_cleaning_final_dataset_steps5-7.ipynb) | 2-hour windowed feature table; merges arterial-line and cuff blood pressure; feature selection; missing-value handling. | **Citra Yasin Akbar Fadhlika (Afa)** |
+| 0 | Setup and BigQuery login | [`01_setup_and_bigquery`](notebooks/01_data_acquisition/01_setup_and_bigquery.ipynb) | Imports, settings, Google login, query helper. | **Jonathan Salazar** |
+| 1 | Step 2: Cohort / digital phenotype | [`02_cohort_digital_phenotype_step2`](notebooks/01_data_acquisition/02_cohort_digital_phenotype_step2.ipynb) | Builds the stroke cohort with the rule *impaired consciousness AND ≥ 12 neuro checks AND non-negated stroke wording in a head-imaging report*. Checks the rule against ICD codes (used only as a yardstick). | **Jonathan Salazar** and **Citra Yasin Akbar Fadhlika** |
+| 2 | Steps 3–4: Label and extraction | [`03_label_and_extraction_steps3-4`](notebooks/01_data_acquisition/03_label_and_extraction_steps3-4.ipynb) | Outcome label; SQL extraction of profile, blood pressure, labs, treatments and GCS / SOFA / SAPS-II from MIMIC-IV, keeping only data stored by the prediction point. | **Citra Yasin Akbar Fadhlika** |
+| 3 | Steps 5–7: Features, cleaning, final dataset | [`01_features_cleaning_final_dataset_steps5-7`](notebooks/02_preprocessing/01_features_cleaning_final_dataset_steps5-7.ipynb) | 2-hour windowed feature table; merges arterial-line and cuff blood pressure; feature selection; missing-value handling. | **Citra Yasin Akbar Fadhlika** |
 | 4 | Bridge | [`02_bridge_one_row_per_patient`](notebooks/02_preprocessing/02_bridge_one_row_per_patient.ipynb) | Keeps one row per patient (the window ending at 24 h) so no patient spans train and test and no post-prediction data leaks in. | **Jonathan Salazar** |
 | 5 | Step 8: Exploratory data analysis | [`01_exploratory_data_analysis_step8`](notebooks/03_eda/01_exploratory_data_analysis_step8.ipynb) | Descriptive only: mortality by age group (Wilson intervals), missingness before and after filling, distributions, treatment frequencies, correlations, data checks. | **Kevin Zheng** |
 | 6 | Step 9: Models | [`01_models_step9`](notebooks/04_modelling/01_models_step9.ipynb) | Patient-level 70/10/20 split, median imputation, and logistic regression, random forest, XGBoost and SVM. | **Scofield Huang** |
 | 7 | Step 10: Evaluation | [`01_evaluation_step10`](notebooks/05_evaluation/01_evaluation_step10.ipynb) | Baseline, pre-specified model-selection rule, bootstrap CIs, threshold choice and stability, clinical workload, calibration, subgroups, 20 repeated splits, SHAP. | **Jonathan Salazar** |
 | 8 | Step 11: Report figures | [`02_report_figures_step11`](notebooks/05_evaluation/02_report_figures_step11.ipynb) | The five result figures above. | **Jonathan Salazar** |
-| 9 | Summary and environment | [`01_summary_and_environment`](notebooks/06_summary/01_summary_and_environment.ipynb) | Findings, limitations, next steps, package versions, AI declaration. | Group; assembled by **Jonathan Salazar** |
+| 9 | Summary and environment | [`01_summary_and_environment`](notebooks/06_summary/01_summary_and_environment.ipynb) | Findings, limitations, next steps, package versions, AI declaration. | **Jonathan Salazar** |
 
-The section notebooks share variables, so they are for reading and attribution. To run the whole pipeline, use [`notebooks/full_pipeline.ipynb`](notebooks/full_pipeline.ipynb) in Google Colab. The code is unchanged from the group notebook; only outputs were cleared.
+The section notebooks share variables, so they are for reading and attribution.
 
 ### Contributors
 
-Contributions use the [CRediT](https://credit.niso.org/) taxonomy, as in the project report.
-
-**Citra Yasin Akbar Fadhlika**
-- Constructed and executed the SQL extraction pipelines (Data Curation).
-- Developed the data preprocessing workflows that prepare the dataset for modelling (Software; Formal Analysis).
-- Evaluated the stroke cohort characteristics (Investigation).
-- Drafted the Data preparation, Ethics statement, Data cleaning and Cohort characteristics sections of the report, and parts of the Discussion and Conclusion (Writing, original draft).
-
 **Jonathan Salazar**
-- Created and edited the cohort definition (Step 2), and designed the prediction timeline and study design figure (Methodology; Visualization).
-- Designed the evaluation protocol and wrote the evaluation code and figures (Methodology; Software; Formal Analysis; Visualization).
-- Wrote the bridge between the feature table and the models, assembled the combined notebook, and ran it end to end to check the reported numbers (Software; Validation).
-- Helped coordinate group discussions and project aims (Project administration; Conceptualization).
-- Drafted the Study overview, Model evaluation, Test-set performance, Discussion and Conclusion (Writing, original draft).
 
 **Kevin Zheng**
-- Developed the exploratory analysis (Step 8): window retention, patient-level and age-specific mortality with Wilson intervals, predictor distributions and correlations, missingness comparison, and data-quality checks (Software; Formal Analysis; Visualization; Validation).
-- Drafted the Introduction and Exploratory data analysis sections (Writing, original draft).
 
 **Scofield Huang**
-- Developed and revised the four models: logistic regression, random forest, XGBoost and SVM (Software; Methodology).
-- Performed feature selection and patient-level data splitting to prevent leakage, and applied median imputation and standardisation (Methodology; Software).
-- Trained the models and evaluated them on the validation set (Formal Analysis; Validation).
-- Drafted parts of the Methods, Results, Discussion and Conclusion (Writing, original draft).
+
+**Citra Yasin Akbar Fadhlika**
 
 ## Data availability
 
@@ -126,7 +109,9 @@ This project uses the following datasets from PhysioNet:
 - **MIMIC-IV v3.1**: https://physionet.org/content/mimiciv/3.1/
 - **MIMIC-IV-Note v2.2**: https://physionet.org/content/mimic-iv-note/2.2/
 
-**The data is not included in this repository.** MIMIC contains de-identified but sensitive patient health records, and access is restricted under the PhysioNet Credentialed Health Data Use Agreement, which prohibits redistribution. Neither the raw data nor any patient-level derived data (including extracted note text, patient or stay IDs, dates, or output files with rows) is committed here.
+**The data is not included in this repository.** 
+
+MIMIC contains de-identified but sensitive patient health records, and access is restricted under the PhysioNet Credentialed Health Data Use Agreement, which prohibits redistribution. Neither the raw data nor any patient-level derived data (including extracted note text, patient or stay IDs, dates, or output files with rows) is committed here.
 
 ### How to obtain the data
 
@@ -140,13 +125,11 @@ The pipeline queries MIMIC-IV directly in **Google BigQuery** (`mimiciv_3_1_hosp
 ## Reproducing the results
 
 1. Obtain access to both datasets as described above.
-2. Open `notebooks/full_pipeline.ipynb` in **Google Colab**.
+2. Open `notebooks/***.ipynb` in **Google Colab**.
 3. In the BigQuery login cell, replace `PROJECT_ID` with **your own** Google Cloud project ID.
 4. **Run all, from the top.** Cells depend on earlier ones and should not be skipped or run out of order. Seeds are fixed (`RANDOM_STATE = 42`, `SEED = 42`).
 
 **Tested environment (Google Colab):** Python 3.13, numpy 2.1.3, pandas 2.2.3, scipy 1.16.3, scikit-learn 1.6.1, xgboost 3.4.1, shap 0.52.0, matplotlib 3.10.0, seaborn 0.13.2, google-cloud-bigquery 3.45.2. See `requirements.txt`.
-
-> **Before you commit any notebook you have run:** some Step 4 cells print sample patient rows. Clear all outputs first. The notebooks in this repo already have outputs removed.
 
 ## Limitations
 
@@ -159,13 +142,11 @@ The pipeline queries MIMIC-IV directly in **Google BigQuery** (`mimiciv_3_1_hosp
 - **No external or temporal validation.** Single centre (MIMIC-IV), single prediction point.
 - **Excluded predictors.** BMI (67% missing) and same-admission comorbidities were left out.
 
-**Next steps:** comorbidities built from earlier admissions only; neurologist review of the phenotype; external and temporal validation (for example eICU); agreeing review volumes and actions with a clinician; prospective evaluation before any use in practice.
-
 ## Generative AI declaration
 
-Generative AI tools were used during this project. **Claude** (Anthropic), **Gemini** (Google) and **Cogniti** (Physician LLM model) were used to help write and review parts of the notebook (planning, drafting and debugging code, and testing the combined notebook on simulated data), to provide reference "normal" ranges for filling missing values (Step 6), and to draft and edit text for the Results and Model evaluation sections of the report. They were also used for grammar checks, refining English prose, and improving clarity.
+Generative AI tools were used during this project. **Claude** (Anthropic), **Gemini** (Google) and **Cogniti** (Physician LLM model) were used to help write and review parts of the notebook and to provide reference "normal" ranges for filling missing values
 
-All AI-assisted outputs were checked by the authors against the notebook results. All code was run on the MIMIC-IV data and checked by the group members. Each block's author takes responsibility for their block, and the group takes responsibility for the final content.
+All AI-assisted outputs were checked by the authors against the notebook results.
 
 ## References
 
@@ -201,5 +182,4 @@ Use of MIMIC-IV was approved by the Institutional Review Boards of Beth Israel D
 ## Citation
 
 If you use this work, please also cite the original datasets (references 2, 6 and 8 above).
-
 
